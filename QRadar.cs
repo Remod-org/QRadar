@@ -30,7 +30,7 @@ using UnityEngine;
 
 namespace Oxide.Plugins
 {
-    [Info("QRadar", "RFC1920", "1.1.2")]
+    [Info("QRadar", "RFC1920", "1.1.3")]
     [Description("Simple player radar for world objects")]
     internal class QRadar : RustPlugin
     {
@@ -85,8 +85,11 @@ namespace Oxide.Plugins
             if (item.info.itemid == 999690781)
             {
                 // Preventing moving GC to anything other than the player's inventory or their Backpack.
-                BasePlayer player = playerLoot.GetComponent<BasePlayer>();
-                ItemContainer container = player.inventory.FindContainer(targetContainer);
+                //BasePlayer player = playerLoot.GetComponent<BasePlayer>();
+                BasePlayer player = playerLoot.GetContainer(PlayerInventory.Type.Belt).playerOwner;
+                ItemContainer container = player?.inventory?.FindContainer(targetContainer);
+                if (container == null) return null;
+
                 if (container == player.inventory.containerBelt || container == player.inventory.containerMain)
                 {
                     return null;
